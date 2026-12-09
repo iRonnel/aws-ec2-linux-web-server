@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Project 02: a Linux web server on Amazon EC2, an AWS re/Start cloud infrastructure learning project.">
+    <title>Project 02 | Linux Web Server on Amazon EC2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Global cursor-following teal spotlight (from Project 01). -->
+    <div class="global-spotlight" aria-hidden="true"></div>
+    <div class="container">
+        <header class="header">
+            <a class="brand" href="https://d258c3asuokc79.cloudfront.net/" aria-label="Ronnel Vasquez personal portfolio">RV<span>.</span></a>
+            <a class="back-link" href="https://d258c3asuokc79.cloudfront.net/">&larr; Back to portfolio</a>
+        </header>
+
+        <main>
+            <section class="hero" aria-labelledby="project-title">
+                <p class="eyebrow">PROJECT 02 / CLOUD INFRASTRUCTURE</p>
+                <h1 id="project-title">Linux Web Server<br>on <span>Amazon EC2.</span></h1>
+                <p class="description">A hands-on project focused on Linux administration, AWS networking, secure remote access and Apache web server deployment.</p>
+                <p class="status"><span class="status-dot" aria-hidden="true"></span> Apache HTTP connectivity verified</p>
+            </section>
+
+            <!-- Static configuration details from the lab deployment. -->
+            <section class="specifications" aria-label="Infrastructure specifications">
+                <article class="spec-card">
+                    <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 3v3m6-3v3M9 18v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3"/></svg>
+                    <p class="label">COMPUTE</p>
+                    <h2>Amazon EC2</h2>
+                    <p>t3.micro · 2 vCPUs · 1 GiB RAM</p>
+                </article>
+                <article class="spec-card">
+                    <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></svg>
+                    <p class="label">OPERATING SYSTEM</p>
+                    <h2>Amazon Linux 2023</h2>
+                    <p>x86_64 · SSH administration</p>
+                </article>
+                <article class="spec-card">
+                    <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 14h18m-14 3h.01m4 0h.01"/></svg>
+                    <p class="label">STORAGE</p>
+                    <h2>Amazon EBS</h2>
+                    <p>8 GiB · gp3 · Encrypted</p>
+                </article>
+                <article class="spec-card">
+                    <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M12 6.5h5M12 17.5h5"/></svg>
+                    <p class="label">WEB SERVER</p>
+                    <h2>Apache HTTP Server</h2>
+                    <p>2.4.71 · TCP port 80</p>
+                </article>
+            </section>
+
+            <section class="architecture" aria-labelledby="architecture-title">
+                <div class="section-heading">
+                    <h2 id="architecture-title">Infrastructure architecture</h2>
+                    <span class="region">Sydney · ap-southeast-2</span>
+                </div>
+                <div class="flow" aria-label="Visitor sends HTTP traffic through an Internet Gateway to the EC2 security group and Apache server, which serves files stored on EBS">
+                    <div class="node"><strong>Visitors</strong><small>HTTP request</small></div>
+                    <span class="arrow" aria-hidden="true">&rarr;</span>
+                    <div class="node"><strong>Internet Gateway</strong><small>Public subnet route</small></div>
+                    <span class="arrow" aria-hidden="true">&rarr;</span>
+                    <div class="node"><strong>EC2 + Apache</strong><small>Security group · TCP 80</small></div>
+                    <span class="arrow" aria-hidden="true">&rarr;</span>
+                    <div class="node"><strong>Amazon EBS</strong><small>Website files</small></div>
+                </div>
+                <p class="architecture-note">Restricted SSH access · IMDSv2 required · Single-AZ deployment</p>
+            </section>
+            <p class="disclaimer">Recorded lab configuration and test results, not live monitoring. Temporary HTTP demonstration; no high-availability architecture.</p>
+        </main>
+
+        <footer>
+            <div><p>Ronnel Vasquez</p><small>AWS re/Start · PHMAN33</small></div>
+            <a href="https://github.com/iRonnel" target="_blank" rel="noopener noreferrer">GitHub profile &nearr;</a>
+        </footer>
+    </div>
+    <script>
+        // Global cursor-following spotlight across the entire interface.
+        (() => {
+            const root = document.documentElement;
+            const supportsHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+            const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+            if (!supportsHover.matches || prefersReducedMotion.matches) return;
+
+            let animationFrame = null;
+
+            window.addEventListener("pointermove", (event) => {
+                if (animationFrame) {
+                    cancelAnimationFrame(animationFrame);
+                }
+
+                animationFrame = requestAnimationFrame(() => {
+                    root.style.setProperty("--spotlight-x", `${event.clientX}px`);
+                    root.style.setProperty("--spotlight-y", `${event.clientY}px`);
+                    document.body.classList.add("spotlight-active");
+                    animationFrame = null;
+                });
+            }, { passive: true });
+
+            document.documentElement.addEventListener("pointerleave", () => {
+                document.body.classList.remove("spotlight-active");
+            });
+        })();
+    </script>
+</body>
+</html>

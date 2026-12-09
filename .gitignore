@@ -1,0 +1,15 @@
+# Private keys and credentials
+*.pem
+*.key
+.env
+.aws/
+.ssh/
+
+# Backup archives
+*.tar.gz
+*.zip
+
+# Windows metadata
+*:Zone.Identifier
+Thumbs.db
+desktop.ini
